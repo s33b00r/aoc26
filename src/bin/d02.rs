@@ -21,8 +21,13 @@ fn main() {
     }
 
     let solution: i32 = if !args.second {
-        args.input.chars().filter(|c| c.is_alphabetic())
-            .fold(('r', 0), |(pos, dist), c| (c, dist + distance.get(&(pos, c)).unwrap())).1
+        args.input
+            .chars()
+            .filter(|c| c.is_alphabetic())
+            .fold(('r', 0), |(pos, dist), c| {
+                (c, dist + distance.get(&(pos, c)).unwrap())
+            })
+            .1
     } else {
         let mut count: HashMap<char, i32> = HashMap::new();
         for c in args.input.chars() {
@@ -34,7 +39,9 @@ fn main() {
         let mut prev = 'r';
         let mut total = 0;
         for c in "rvbgyo".chars() {
-            if !count.contains_key(&c) { continue; }
+            if !count.contains_key(&c) {
+                continue;
+            }
             total += (count[&c] - 1) * 6 + distance[&(prev, c)];
             prev = c;
         }

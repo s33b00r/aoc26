@@ -15,9 +15,8 @@ fn main() {
             res_map.insert(item, 1);
         }
     }
-    let mut resulting_vec: Vec<(u32, u32)> = res_map.iter()
-        .map(|(k, v)| (*k, *v)).collect();
-    
+    let mut resulting_vec: Vec<(u32, u32)> = res_map.iter().map(|(k, v)| (*k, *v)).collect();
+
     let solution: u32 = if !args.second {
         resulting_vec.sort_by(|(_, b1), (_, b2)| b2.cmp(b1));
         resulting_vec.iter().take(3).fold(1, |acc, (v, _)| acc * v)

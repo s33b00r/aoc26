@@ -1,6 +1,10 @@
-use std::{io::{Cursor, BufRead}, time::Duration, fmt::Display};
 use cli::Args;
-use include_dir::{include_dir, Dir};
+use include_dir::{Dir, include_dir};
+use std::{
+    fmt::Display,
+    io::{BufRead, Cursor},
+    time::Duration,
+};
 
 mod cli;
 pub mod structs;

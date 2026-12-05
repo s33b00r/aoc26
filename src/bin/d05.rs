@@ -49,10 +49,9 @@ impl MicrowaveButton {
     fn press(&self, current: u32) -> u32 {
         match self {
             MicrowaveButton::Number(a) => {
-                if current >= 1000 { 
-                    current 
-                }
-                else if current == 0 {
+                if current >= 1000 {
+                    current
+                } else if current == 0 {
                     *a
                 } else {
                     current * 10 + a
@@ -60,12 +59,8 @@ impl MicrowaveButton {
             }
             MicrowaveButton::NumberMul(a) => {
                 let result = current * a;
-                if result >= 10000 {
-                    current
-                } else {
-                    result
-                }
-            },
+                if result >= 10000 { current } else { result }
+            }
             MicrowaveButton::NumberDiv(a) => current / a,
             MicrowaveButton::Replace(a, b) => current
                 .to_string()
@@ -75,11 +70,7 @@ impl MicrowaveButton {
                 .unwrap(),
             MicrowaveButton::Oct => {
                 let result = format!("{:o}", current).parse().unwrap();
-                if result >= 10000 {
-                    current
-                } else {
-                    result
-                }
+                if result >= 10000 { current } else { result }
             }
             MicrowaveButton::BKSP => current / 10,
         }
@@ -87,11 +78,17 @@ impl MicrowaveButton {
 }
 
 fn find_all_available_digits(buttons: &Vec<MicrowaveButton>) -> HashSet<u32> {
-    fn find_iter(current: u32, buttons: &Vec<MicrowaveButton>, seen_numbers: &HashSet<u32>) -> HashSet<u32> {
+    fn find_iter(
+        current: u32,
+        buttons: &Vec<MicrowaveButton>,
+        seen_numbers: &HashSet<u32>,
+    ) -> HashSet<u32> {
         let mut seen_numbers = seen_numbers.clone();
         for b in buttons {
             let result = b.press(current);
-            if seen_numbers.contains(&result) { continue; }
+            if seen_numbers.contains(&result) {
+                continue;
+            }
 
             seen_numbers.insert(result);
             seen_numbers = find_iter(result, buttons, &seen_numbers);

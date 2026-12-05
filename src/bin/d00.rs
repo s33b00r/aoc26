@@ -7,11 +7,7 @@ fn main() {
     let args = args(BIN);
     let now = Instant::now();
 
-    let solution: i32 = if !args.second {
-        todo!()
-    } else {
-        todo!()
-    };
+    let solution: i32 = if !args.second { todo!() } else { todo!() };
 
     result(solution, now.elapsed(), &args);
 }
